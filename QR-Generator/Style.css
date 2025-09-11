@@ -1,10 +1,3 @@
-:root{
-    --bcg-color: #001122;
-    --primary-color: #40bce1;
-    --border-radius: 8px;
-    --secondary-color: #fff;
-    --border-color: #7fb7c9;
-}
 *{
     margin: 0;
     padding: 0;
@@ -18,6 +11,8 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: var(--bcg-color);
+    background-color: #001122;
 }
 
 .box{
@@ -26,3 +21,40 @@ body{
     width: 400px;
     border-radius: var(--border-radius);
 }
+
+.qr-header h1{
+    font-size: 26px;
+    text-align: center;
+    color: var(--secondary-color);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+.qr-header input{
+    width: 100%;
+    margin-block: 12px;
+}
+
+.qr-header input, select{
+    padding: 8px;
+    border-radius: var(--border-radius);
+    font-size: 18px;
+    outline: none;
+    border: 2px solid var(--border-color);
+}
+
+.qr-header label{
+    color: var(--secondary-color);
+    font-size: 20px;
+}
+
+.qr-header div{
+    display: flex;
+    justify-content: space-between;
+}
+
+.qr-footer{
+    display: flex;
+    justify-content: center;
+}
+
