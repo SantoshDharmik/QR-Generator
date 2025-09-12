@@ -19,10 +19,15 @@
 
 </head>
 <body>
+    <div>
+<!-- these input for light to dark theme  -->
+<input type="checkbox" class="theme-checkbox" id="btn">
+
+    </div>
     <div class="box">
         <div class="qr-header">
             <h1>Generate QR Code</h1>
-            <input type="text" placeholder="Type your text or URL" id="qr-text">
+             <input type="text" placeholder="Type your text or URL" id="qr-text">
             <div>
             <label for="sizes">Select Size:</label>
             <select id="sizes">
@@ -46,6 +51,9 @@
         </div>
     </div>
     <script src="./script.js"></script>
+    <script src="./mode.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body>
 
 </html>
