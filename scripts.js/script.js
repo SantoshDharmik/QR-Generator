@@ -22,16 +22,52 @@ sizes.addEventListener("change", (event) => {
 });
 
 //  addEventListener to the download qr code
+// downloadBtn.addEventListener("click", () => {
+//     let img = document.querySelector(".qr-body img");
+//     if(img !== null){
+//         let imgAtt = img.getAttribute('src');
+//         downloadBtn.setAttribute("href",imgAtt);
+//     } else {
+//         // downloadBtn.setAttribute("href", `${document.querySelector("canvas").toDataURL()}`);
+//         alert('QR doesnot exist');
+//     }
+// })
+
+
+// update code for mobile download (code for download)
 downloadBtn.addEventListener("click", () => {
     let img = document.querySelector(".qr-body img");
-    if(img !== null){
-        let imgAtt = img.getAttribute('src');
-        downloadBtn.setAttribute("href",imgAtt);
+    let canvas = document.querySelector("canvas");
+
+    if (img) {
+        let imgAtt = img.getAttribute("src");
+
+        // Desktop browsers
+        downloadBtn.setAttribute("href", imgAtt);
+        downloadBtn.setAttribute("download", "qrcode.png");
+
+        // Mobile browsers (force download using blob)
+        if (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+            if (canvas) {
+                canvas.toBlob(function(blob) {
+                    let link = document.createElement("a");
+                    link.href = URL.createObjectURL(blob);
+                    link.download = "qrcode.png";
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            } else {
+                // Agar canvas nahi hai to image new tab me open kar do
+                window.open(imgAtt, "_blank");
+            }
+        }
     } else {
-        // downloadBtn.setAttribute("href", `${document.querySelector("canvas").toDataURL()}`);
-        alert('QR doesnot exist');
-    }
-})
+        alert("QR code does not exist");
+    }
+});
+
+
 
 //   function for the  conditon of qr generator calling both generate and sizes
  function isEmptyInput(){
